@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Foundations Program</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --ymca-red: #e00034;
+            --ymca-red-light: #ff4b64;
+            --primary-color: #111111;
+            --secondary-color: var(--ymca-red);
+            --background-color: #f5f5f5;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --light-text-color: #666666;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .lfp-page {
+            max-width: 1200px;
+            margin: 2rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .ymca-hero {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            background:
+                linear-gradient(120deg,
+                    var(--ymca-red) 0%,
+                    var(--ymca-red-light) 40%,
+                    #ffffff 80%);
+        }
+
+        .ymca-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("Slide1.png") center center / cover no-repeat;
+            mix-blend-mode: multiply;
+            opacity: 0.95;
+            z-index: 0;
+        }
+
+        .ymca-hero::after {
+            content: "";
+            position: absolute;
+            left: -15%;
+            top: -10%;
+            width: 60%;
+            height: 140%;
+            background:
+                radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.1), transparent 60%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 70%);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .ymca-hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 2.8rem 2.8rem 5.5rem;
+            max-width: 60%;
+            color: #ffffff;
+        }
+
+        .ymca-hero-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin: 0 0 0.6rem 0;
+        }
+
+        .ymca-hero-subtitle {
+            font-size: 1.05rem;
+            max-width: 460px;
+            margin: 0;
+        }
+
+        .ymca-hero-bottom {
+            position: absolute;
+            bottom: -80px;
+            left: 0;
+            right: 0;
+            height: 160px;
+            background: #ffffff;
+            transform: skewY(-3deg);
+            transform-origin: left bottom;
+            z-index: 2;
+        }
+
+        .lfp-container {
+            margin-top: 0;
+        }
+
+        .lfp-card {
+            background-color: var(--card-background);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .lfp-card h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-top: 0;
+            margin-bottom: 1.4rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid rgba(224, 0, 52, 0.2);
+            display: inline-block;
+        }
+
+        .lfp-card p {
+            font-size: 0.98rem;
+            color: var(--light-text-color);
+        }
+
+        .aim-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .aim-section .icon-container {
+            flex-shrink: 0;
+        }
+
+        .aim-section .icon-container svg {
+            width: 80px;
+            height: 80px;
+            color: var(--secondary-color);
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .outcome-item {
+            background-color: #fdfdfd;
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--secondary-color);
+            padding: 1.4rem 1.4rem 1.3rem;
+            border-radius: 10px;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .outcome-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .outcome-item svg {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            color: var(--secondary-color);
+        }
+
+        .outcome-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0 0 0.4rem 0;
+            color: var(--primary-color);
+        }
+
+        .outcome-item p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--light-text-color);
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .structure-item {
+            background-color: #fafafa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .structure-item .label {
+            font-size: 0.98rem;
+            color: var(--light-text-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .structure-item .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .block-details {
+            grid-column: 1 / -1;
+            background-color: #fafafa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .block-details h3 {
+            margin-top: 0;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .block-details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+        }
+
+        .block-details-list li {
+            background: var(--card-background);
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .requirement-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+
+        .requirement-item .percentage {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+
+        .requirement-item .description {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 0.9rem;
+        }
+
+        .requirement-item .details {
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+        }
+
+        @media (max-width: 992px) {
+            .ymca-hero-content {
+                max-width: 70%;
+            }
+            .ymca-hero-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lfp-page {
+                margin: 1.5rem auto 2rem;
+                padding: 0 0.5rem;
+            }
+
+            .ymca-hero {
+                min-height: 250px;
+            }
+
+            .ymca-hero-content {
+                max-width: 100%;
+                padding: 2.3rem 1.6rem 4.7rem;
+            }
+
+            .ymca-hero-title {
+                font-size: 1.9rem;
+            }
+
+            .ymca-hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .aim-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .structure-grid,
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ymca-hero {
+                border-radius: 0;
+            }
+            .ymca-hero-title {
+                font-size: 1.7rem;
+            }
+            .block-details-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lfp-page">
+    <section class="ymca-hero">
+        <div class="ymca-hero-content">
+            <h1 class="ymca-hero-title">Leadership Foundations Program</h1>
+            <p class="ymca-hero-subtitle">
+                A structured year-long development journey building the core capabilities
+                of emerging and current leaders at YMCA South Australia.
+            </p>
+        </div>
+        <div class="ymca-hero-bottom"></div>
+    </section>
+
+    <div class="lfp-container">
+        <section class="lfp-card">
+            <h2>Program Overview</h2>
+            <p>
+                The program develops leadership effectiveness through progressive stages —
+                from intrapersonal skills to interpersonal influence, people management, and daily
+                leadership excellence. Participants engage in a blend of experiential learning,
+                reflective practice, and skill development sessions designed to strengthen leadership
+                confidence, accountability, and impact within YMCA South Australia’s values-based culture.
+            </p>
+        </section>
+
+        <section class="lfp-card aim-section">
+            <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25a8.25 8.25 0 00-8.25 8.25c0 1.913.586 3.703 1.555 5.257L12 21.75l5.695-5.993A8.25 8.25 0 0012 2.25z"/>
+                </svg>
+            </div>
+            <div class="text-container">
+                <h2>Program Aim</h2>
+                <p>
+                    To cultivate emotionally intelligent, self-aware, and adaptive leaders who can confidently
+                    manage themselves and others, foster high-performing teams, and contribute to a positive
+                    and inclusive workplace culture.
+                </p>
+            </div>
+        </section>
+
+        <section class="lfp-card">
+            <h2>Key Learning Outcomes</h2>
+            <div class="outcomes-grid">
+                <div class="outcome-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div>
+                        <h3>Lead Self with Awareness &amp; Wellbeing</h3>
+                        <p>Recognise your strengths, values, and patterns, and use reflection and self-regulation to maintain wellbeing and effectiveness.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                    </svg>
+                    <div>
+                        <h3>Lead Others with Emotional &amp; Social Intelligence</h3>
+                        <p>Build trust and psychological safety by adapting your leadership style, managing conflict, and giving feedback that strengthens relationships.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-6.869 0c-.483-.174-.711-.703-.59-1.202L12 5.47m-6.75-1.001l2.62 10.726M5.25 4.97c-1.01.143-2.01.317-3 .52m3-.52l-2.62 10.726C2.122 15.723 2.35 16.252 2.833 16.426a5.988 5.988 0 006.869 0c.483-.174.711-.703.59-1.202L12 5.47m-6.75-1.001l2.62 10.726"/>
+                    </svg>
+                    <div>
+                        <h3>Lead with a Positive &amp; Culturally Aware Mindset</h3>
+                        <p>Model a constructive mindset, recognise bias, and create an inclusive, culturally aware and psychologically safe environment.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193l-3.722.372c-1.03.103-1.98-.7-1.98-1.738v-4.286c0-.97.696-1.787 1.659-1.981l4.536-1.009zM12.375 21V9l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <div>
+                        <h3>Communicate &amp; Manage Workflows Effectively</h3>
+                        <p>Use clear communication, time management, delegation, prioritisation and workforce tools to coordinate work and deliver reliable services.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-3.976 5.197m-4.218-4.218l-3.976 5.197M12 18v2.25m-4.125-9.75V5.25m4.125 0V18m0 0v2.25m0-2.25h-5.25M12 18h5.25"/>
+                    </svg>
+                    <div>
+                        <h3>Foster a Growth Mindset &amp; Continuous Improvement</h3>
+                        <p>Seek feedback, set development goals, and use reflection and data to continually improve your leadership and team outcomes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lfp-card">
+            <h2>Program Structure</h2>
+            <div class="structure-grid">
+                <div class="structure-item">
+                    <div class="label">Total Duration</div>
+                    <div class="value">11 Months</div>
+                </div>
+                <div class="structure-item">
+                    <div class="label">Program Format</div>
+                    <div class="value">3 Key Blocks</div>
+                </div>
+                <div class="block-details">
+                    <h3>Each 11-Week Block Includes:</h3>
+                    <ul class="block-details-list">
+                        <li>4–6 LMS Courses</li>
+                        <li>4–6 Reflective Journal Entries</li>
+                        <li>2 × 60 min Live Online Seminars</li>
+                        <li>1 × 7 hr Face-to-Face Workshop</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="lfp-card">
+            <h2>Completion Requirements</h2>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <div class="percentage">75%</div>
+                    <div class="description">Attendance</div>
+                    <p class="details">Required for all face-to-face and online sessions.</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="percentage">100%</div>
+                    <div class="description">Reflective Leadership Journal</div>
+                    <p class="details">All journal contributions must be submitted.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
